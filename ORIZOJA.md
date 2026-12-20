@@ -22,12 +22,18 @@ collection: French Touch, Synthwave, Future Garage, Techno/EDM, Bass, Hip-hop).
 
 Everything else (engines, sequencer, effects, MIDI, storage, the editor) is stock SLOOP.
 
+## Identity (v0.3.0)
+
+ORIZOJA uses its own identity prefix **`6770`**: v0.3.0 reports
+**`FM-1_6770030`** as package marker, running USB identity and update-loader
+identity (`ota-FM-1_6770030`). This replaces the shared SLOOP/Felucca
+`FM-1_900`, which prevented catalogues from distinguishing ORIZOJA from other
+firmwares. Future releases keep prefix `6770` and encode major/minor/patch.
+
 ## Verified on the host (no hardware, 2026-12-20)
 
-- Full firmware build with the JieLi toolchain + AC79 SDK: `build/felucca.fwsc`,
-  610076 bytes, identity `FM-1_900`, SHA-256
-  `4476fc03ecce3cef5ab47b1c0be35a2612811918e280fd6871d9a76f42fd1325`.
-  Not yet flashed/tested on a real FM-1.
+- v0.1.0 full build was 610076 bytes, identity `FM-1_900`. v0.3.0 build/test
+  results are recorded in the release report. Not yet flashed/tested on a real FM-1.
 
 - `tests/ui_pages_test.c`: PASS (pages, layers, fuzz) with the new bank family.
 - `tests/regress.c`: 199 golden renders, 0 changed on the stock sounds, 0 health
@@ -37,8 +43,8 @@ Everything else (engines, sequencer, effects, MIDI, storage, the editor) is stoc
 ## Build and flash
 
 As stock (see BUILDING.md): on Linux/WSL (or macOS with Docker),
-`./tools/get_toolchain.sh`, clone the SDK, then `./build.sh`. The package lands in
-`build/felucca.fwsc` (identity `FM-1_900`, same as SLOOP); the GitHub release
+`./tools/get_toolchain.sh`, clone the SDK, then `./build.sh --release 0.3.0`. The package lands in
+`build/felucca-0.3.0.fwsc` (identity `FM-1_6770030`); the GitHub release
 attaches it as `orizoja-fm1-<version>.fwsc`. Flash it from an FM-1 installer page
 in Chrome or Edge, or add this repository in SloppyLoops / the FM-1 emulator. Stock firmware v15/v16 and a
 backup first; hold OCT− at power-on for the USB rescue mode.

@@ -617,7 +617,7 @@ static void vis_oja_room(void)
 {
     static const uint16_t WALL[7]={(RGB(38,30,58)),(RGB(62,38,44)),(RGB(48,24,78)),(RGB(22,28,62)),(RGB(18,18,24)),(RGB(30,48,38)),(RGB(42,34,28 ))};
     static const uint16_t FLOOR[7]={(RGB(92,62,78)),(RGB(112,54,72)),(RGB(74,42,112)),(RGB(42,58,96)),(RGB(54,54,62)),(RGB(48,86,62)),(RGB(96,72,48 ))};
-    static const uint16_t ACC[7]={(RGB(255,196,64)),(RGB(255,92,160)),(RGB(64,224,255)),(RGB(128,160,255)),(RGB(255,48,64)),(RGB(96,255,128)),(RGB(255,176,64 ))};
+    static const uint16_t OJA_ACC[7]={(RGB(255,196,64)),(RGB(255,92,160)),(RGB(64,224,255)),(RGB(128,160,255)),(RGB(255,48,64)),(RGB(96,255,128)),(RGB(255,176,64 ))};
     static const char *const ROOM[7]={"LOUNGE","FRENCH TOUCH","SYNTHWAVE","FUTURE GARAGE","TECHNO","BASS","HIP-HOP"};
     const engine_t *e=ENGINES[TSEL->eng_req%NENGINES];
     const char *name=TSEL->preset<e->npresets?e->presets[TSEL->preset].name:"OJA";
@@ -639,23 +639,23 @@ static void vis_oja_room(void)
     oja_poly4(18,42,120,88,120,196,18,150,mix565(WALL[genre],0,70));
     oja_poly4(120,88,222,42,222,150,120,196,mix565(WALL[genre],C_WHITE,28));
     cv_rect(34,54,58,42,RGB(12,16,34)); cv_rect(38,58,50,34,genre==2?RGB(44,16,76):RGB(24,44,76));
-    for(i=0;i<7u;i++) cv_rect(42+(int32_t)((i*17u+beat*3u)%42u),62+(int32_t)((i*11u)%24u),2,2,ACC[genre]);
-    cv_text(132,86,&FONT_S,"FM-1 // OJA",ACC[genre]);
-    cv_rect(146,104,62,3,ACC[genre]); cv_rect(146,110,42,3,TE_COL[song.sel&3u]);
+    for(i=0;i<7u;i++) cv_rect(42+(int32_t)((i*17u+beat*3u)%42u),62+(int32_t)((i*11u)%24u),2,2,OJA_ACC[genre]);
+    cv_text(132,86,&FONT_S,"FM-1 // OJA",OJA_ACC[genre]);
+    cv_rect(146,104,62,3,OJA_ACC[genre]); cv_rect(146,110,42,3,TE_COL[song.sel&3u]);
     oja_poly4(120,104,224,156,120,224,16,156,FLOOR[genre]);
     for(i=1;i<6u;i++){
         cv_line(120-(int32_t)i*17,104+(int32_t)i*9,120+(104-(int32_t)i*17),156+(int32_t)i*9,mix565(FLOOR[genre],0,90));
         cv_line(120+(int32_t)i*17,104+(int32_t)i*9,120-(104-(int32_t)i*17),156+(int32_t)i*9,mix565(FLOOR[genre],0,90));
     }
-    if(role==0||kick>80) vis_ellipse(120,184,34+kick/8,10+kick/32,mix565(ACC[genre],0,205));
+    if(role==0||kick>80) vis_ellipse(120,184,34+kick/8,10+kick/32,mix565(OJA_ACC[genre],0,205));
     /* sofa, plant, side table / decks, rug */
-    oja_poly4(120,164,178,193,120,218,62,193,mix565(FLOOR[genre],ACC[genre],72));
+    oja_poly4(120,164,178,193,120,218,62,193,mix565(FLOOR[genre],OJA_ACC[genre],72));
     oja_box(48,128,48,24,20,RGB(112,54,76),RGB(76,34,54),RGB(92,42,64));
     oja_box(48,118,48,12,28,RGB(128,64,88),RGB(88,40,62),RGB(104,50,74));
     cv_line(70,104,70,132,RGB(88,40,62)); cv_line(82,110,82,138,RGB(88,40,62)); cv_rect(196,112,5,34,RGB(64,42,28));
     for(i=0;i<6u;i++) cv_line(198,114,182+(int32_t)i*7,92+(int32_t)(i%2u)*8,RGB(48,180,92));
     oja_box(166,142,42,22,18,RGB(52,52,64),RGB(32,32,42),RGB(42,42,54));
-    vis_ellipse(181,137,11,5,C_WHITE); vis_ellipse(181,137,3,2,ACC[genre]);
+    vis_ellipse(181,137,11,5,C_WHITE); vis_ellipse(181,137,3,2,OJA_ACC[genre]);
     vis_ellipse(198,146,9,4,C_WHITE); vis_ellipse(198,146,3,2,TE_COL[3]);
     /* Original blocky avatar with a small life cycle, driven by the beat clock:
      * walk to sofa -> sit/wave -> walk to decks -> dance -> plant -> centre.
@@ -681,7 +681,7 @@ static void vis_oja_room(void)
             cv_rect(x-3+step,y+8,6,17,RGB(34,34,48)); cv_rect(x+7-step,y+8,6,17,RGB(26,26,40));
             cv_rect(x-5+step,y+23,10,4,C_WHITE); cv_rect(x+6-step,y+23,10,4,C_WHITE);
         }
-        cv_rect(x-5,y-16,20,26,RGB(24,24,34)); cv_rect(x-5,y-16,20,5,ACC[genre]);
+        cv_rect(x-5,y-16,20,26,RGB(24,24,34)); cv_rect(x-5,y-16,20,5,OJA_ACC[genre]);
         cv_rect(x+2,y-11,6,16,C_WHITE);
         cv_line(x-5,y-12,x-15,y+(moving?-step:arm),RGB(24,24,34));
         cv_line(x+15,y-12,x+25,y-arm,RGB(24,24,34));
@@ -691,16 +691,16 @@ static void vis_oja_room(void)
         cv_rect(x-3,y-38,17,8,RGB(28,20,18)); cv_rect(x-3,y-31,4,10,RGB(28,20,18));
         cv_rect(x+2,y-27,3,3,RGB(20,20,24)); cv_rect(x+9,y-27,3,3,RGB(20,20,24));
         cv_rect(x+5,y-20,5,2,RGB(150,72,72));
-        if(wave) cv_text(x+27,y-34,&FONT_S,"HI!",ACC[genre]);
-        if(vs.flash[song.sel&3u]){ cv_rect(x+18,y-48,18,12,ACC[genre]); cv_text(x+22,y-47,&FONT_S,"!",RGB(20,20,24)); }
-        if(role==0&&kick>100) cv_text(x-12,y+30,&FONT_S,"BOOM",ACC[genre]);
+        if(wave) cv_text(x+27,y-34,&FONT_S,"HI!",OJA_ACC[genre]);
+        if(vs.flash[song.sel&3u]){ cv_rect(x+18,y-48,18,12,OJA_ACC[genre]); cv_text(x+22,y-47,&FONT_S,"!",RGB(20,20,24)); }
+        if(role==0&&kick>100) cv_text(x-12,y+30,&FONT_S,"BOOM",OJA_ACC[genre]);
     }
     /* room life: a tiny original pet crosses the floor; lamp/disco events pulse */
     {
         int32_t px=28+(int32_t)((fm1_ms/90u)%170u), py=205+((px/18)&1);
         cv_rect(px,py,13,7,RGB(92,76,104)); cv_rect(px+11,py-5,8,8,RGB(92,76,104));
         cv_rect(px+12,py-8,3,4,RGB(92,76,104)); cv_rect(px+17,py-8,3,4,RGB(92,76,104));
-        cv_rect(px+16,py-3,2,2,ACC[genre]); cv_line(px,py+2,px-7,py-5+((fm1_ms/250u)&1u)*4,RGB(92,76,104));
+        cv_rect(px+16,py-3,2,2,OJA_ACC[genre]); cv_line(px,py+2,px-7,py-5+((fm1_ms/250u)&1u)*4,RGB(92,76,104));
         if(genre==4||energy>700) for(i=0;i<5u;i++) vis_ellipse(42+(int32_t)i*39,48+((beat+i)&1u)*5,5,3,TE_COL[i&3u]);
     }
     /* speech bubble: preset + room; bottom VU/spectrum strip from track levels */

@@ -10,5 +10,5 @@ jobs:
       id-token: write
       attestations: write
     with:
-      build: sh ./build.sh && cp build/felucca.fwsc "build/orizoja-fm1-${GITHUB_REF_NAME#v}.fwsc"
+      build: sh ./build.sh --release "${GITHUB_REF_NAME#v}" && cp build/felucca-${GITHUB_REF_NAME#v}.fwsc "build/orizoja-fm1-${GITHUB_REF_NAME#v}.fwsc"
       packages: build/orizoja-fm1-*.fwsc

@@ -2,7 +2,7 @@
 
 **ORIZOJA edition of [SLOOP 2.8.5](https://github.com/isod89/sloop-fm1) for the M-VAVE FM-1.** It adds 17 factory presets in a new **OJA** family — French Touch, Synthwave, Future Garage, Techno/EDM, Bass and Hip-hop — plus an ORIZOJA boot splash. Engines, sequencer, effects, MIDI, storage and editor are stock SLOOP; SLOOP is based on [Felucca](https://github.com/hugelton/Felucca) by Leo Kuroshita / Hügelton Instruments. See [ORIZOJA.md](ORIZOJA.md) for the exact diff, preset list and verification.
 
-> **Status:** v0.1.0, built and host-tested (UI test + 199-render regression), **not yet tested on a real FM-1**. Package identity stays `FM-1_900` (same as SLOOP). Back up first; install at your own risk. GPL-3.0-only, see [LICENSING.md](LICENSING.md).
+> **Status:** v0.3.0, built and host-tested, **not yet tested on a real FM-1**. Package/USB identity is now ORIZOJA-owned `FM-1_6770030` (prefix `6770` + version `030`), no longer SLOOP/Felucca `FM-1_900`. Back up first; install at your own risk. GPL-3.0-only, see [LICENSING.md](LICENSING.md).
 
 ---
 
