@@ -1,0 +1,44 @@
+name: Apply overlay v0.2.0 (temporary)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect and apply overlay
+        run: |
+          set -eux
+          ls -lh orizoja-fm1-overlay-v0.2.0.zip
+          unzip -l orizoja-fm1-overlay-v0.2.0.zip
+          rm -rf /tmp/overlay
+          mkdir -p /tmp/overlay
+          unzip -o orizoja-fm1-overlay-v0.2.0.zip -d /tmp/overlay
+          rm -rf /tmp/overlay/__MACOSX
+          find /tmp/overlay -print | sort
+          SRC=/tmp/overlay
+          count=$(find /tmp/overlay -mindepth 1 -maxdepth 1 | wc -l)
+          if [ "$count" -eq 1 ]; then
+            only=$(find /tmp/overlay -mindepth 1 -maxdepth 1)
+            if [ -d "$only" ] && { [ -e "$only/README.md" ] || [ -d "$only/src" ] || [ -d "$only/.github" ] || [ -e "$only/platformio.ini" ]; }; then
+              SRC="$only"
+            fi
+          fi
+          echo "Overlay source: $SRC"
+          ls -la "$SRC"
+          rsync -a --exclude='.git/' --exclude='__MACOSX/' --exclude='.DS_Store' "$SRC"/ ./
+          rm -f orizoja-fm1-overlay-v0.2.0.zip
+          rm -f .github/workflows/apply-overlay-v020.yml
+          git status --short
+      - name: Commit and push
+        run: |
+          git config user.name "quignonalexis-dotcom"
+          git config user.email "quignonalexis-dotcom@users.noreply.github.com"
+          git add -A
+          git status --short
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo "No changes"; exit 1; fi
+          git commit -m "v0.2.0 OJA ROOM (beta, non testé hardware)"
+          git push
