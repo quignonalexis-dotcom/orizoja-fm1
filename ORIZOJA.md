@@ -48,3 +48,18 @@ backup first; hold OCT− at power-on for the USB rescue mode.
 - New/changed presets: `tools/level_presets.py` re-measures levels, then
   `GOLDEN_UPDATE=1 sh tests/run_tests.sh` (review the golden.txt diff).
 - Splash: `python3 tools/gen_orizoja_logo.py build/gen/sloop_logo.h`.
+
+## OJA ROOM visualiser (v0.2.0 prototype)
+
+HOME on the TRACKS screen opens the visualiser; SELECT to style **13/13 OJA ROOM**.
+It is an original, code-drawn isometric pixel room inspired by social-room games:
+no Habbo Hotel assets, sprites, names or copied artwork are included. The avatar
+walks between sofa, decks, plant and centre, sits, waves, dances, and reacts to
+the selected OJA genre/preset role, BPM/beat, track levels, note flashes and kick.
+A speech bubble shows preset/BPM and rotating phrases; a small pet crosses the
+room and disco lights react to energy/techno. Drawing stays in the existing
+two-band visualiser path and reads UI-side state only: no audio/DSP changes.
+
+Verified 2026-12-20 on host: full JieLi build, UI pages/fuzz test including
+style 13, audio regression 199 golden renders with 0 changed. Not yet tested on
+a real FM-1.

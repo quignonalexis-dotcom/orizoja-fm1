@@ -1,16 +1,17 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 /* SLOOP 2.4: the full-screen visualiser. On HOME (the TRACKS screen), HOME tapped opens it; HOME again or
- * any page closes it; SELECT steps through the twelve styles (the name shows a second); a layer held shows
+ * any page closes it; SELECT steps through the thirteen styles (the name shows a second); a layer held shows
  * its screen as ever, then the visualiser comes back. The keys, PLAY and REC work as always.
  *   1 OSCILLOSCOPE  2 SPECTRUM  3 SPECTROGRAM  4 LISSAJOUS  5 VU METERS  6 CIRCLE
- *   7 TAPE  8 LCD  9 BOUNCE  10 ORBIT  11 WIRES  12 SLOOP (the logo: the sail's bands are the tracks)
+ *   7 TAPE  8 LCD  9 BOUNCE  10 ORBIT  11 WIRES  12 SLOOP  13 OJA ROOM (ORIZOJA: an original isometric
+ *   pixel room, reactive to preset, track levels, notes, kick and beat; no third-party game assets)
  * It reads what the audio already leaves for the UI: the scope buffers (audio.c, the mix at 22 kHz, left and
  * right, as if MASTER were all the way up: the picture does not follow the volume knob, even at 0), the tracks' peaks (fx.c / drums.c, as the TRACKS meters read them), the notes that started
  * (voice.c vis_hit) and the transport clock. Everything is drawn in the main loop, every other frame, in two
  * bands of 120 rows (the canvas holds 124): no cost to the audio. */
-#define VIS_N 12u
+#define VIS_N 13u
 static const char *const VIS_NAME[VIS_N] = {"OSCILLOSCOPE", "SPECTRUM", "SPECTROGRAM", "LISSAJOUS", "VU METERS",
-                                            "CIRCLE", "TAPE", "LCD", "BOUNCE", "ORBIT", "WIRES", "SLOOP"};
+                                            "CIRCLE", "TAPE", "LCD", "BOUNCE", "ORBIT", "WIRES", "SLOOP", "OJA ROOM"};
 /* vis_on, vis_shown_last, vis_name_t: ui_draw.c; vis_style: panel.c (kept with the settings) */
 #define VIS_FFT 512u
 #define VIS_SG_W 48u                                /* spectrogram: 48 columns of 5 px, 72 rows of 3 px */
@@ -599,6 +600,122 @@ static void vis_sloop(void)
     }
 }
 
+/* ORIZOJA OJA ROOM: original code-drawn isometric pixel room. Genre follows the selected
+ * factory preset (non-OJA presets use a neutral lounge); role follows its name. It only reads
+ * UI-side visualiser state, so audio rendering and preset data are untouched. */
+static int oja_is(const char *n, const char *a, const char *b, const char *c, const char *d)
+{ return str_eq(n,a)||str_eq(n,b)||str_eq(n,c)||str_eq(n,d); }
+static void oja_poly4(int32_t x0,int32_t y0,int32_t x1,int32_t y1,int32_t x2,int32_t y2,int32_t x3,int32_t y3,uint16_t c)
+{ int32_t px[4]={x0*16,x1*16,x2*16,x3*16}, py[4]={y0*16,y1*16,y2*16,y3*16}; vis_poly(px,py,4,c); }
+static void oja_box(int32_t x,int32_t y,int32_t w,int32_t d,int32_t h,uint16_t top,uint16_t left,uint16_t right)
+{
+    oja_poly4(x,y-h,x+w,y+w/2-h,x+w-d,y+(w+d)/2-h,x-d,y+d/2-h,top);
+    oja_poly4(x-d,y+d/2-h,x+w-d,y+(w+d)/2-h,x+w-d,y+(w+d)/2,x-d,y+d/2,left);
+    oja_poly4(x+w,y+w/2-h,x+w-d,y+(w+d)/2-h,x+w-d,y+(w+d)/2,x+w,y+w/2,right);
+}
+static void vis_oja_room(void)
+{
+    static const uint16_t WALL[7]={(RGB(38,30,58)),(RGB(62,38,44)),(RGB(48,24,78)),(RGB(22,28,62)),(RGB(18,18,24)),(RGB(30,48,38)),(RGB(42,34,28 ))};
+    static const uint16_t FLOOR[7]={(RGB(92,62,78)),(RGB(112,54,72)),(RGB(74,42,112)),(RGB(42,58,96)),(RGB(54,54,62)),(RGB(48,86,62)),(RGB(96,72,48 ))};
+    static const uint16_t ACC[7]={(RGB(255,196,64)),(RGB(255,92,160)),(RGB(64,224,255)),(RGB(128,160,255)),(RGB(255,48,64)),(RGB(96,255,128)),(RGB(255,176,64 ))};
+    static const char *const ROOM[7]={"LOUNGE","FRENCH TOUCH","SYNTHWAVE","FUTURE GARAGE","TECHNO","BASS","HIP-HOP"};
+    const engine_t *e=ENGINES[TSEL->eng_req%NENGINES];
+    const char *name=TSEL->preset<e->npresets?e->presets[TSEL->preset].name:"OJA";
+    uint32_t genre=0, role=2, bq=vis_beat_q8(), beat=(bq>>8)&3u, i;
+    int32_t energy=vs.lvl[4], kick=vs.kick, bounce=song.playing?((beat&1u)?-2:0):0, sway=0;
+    char bpm[8];
+    if(oja_is(name,"FT BASS","DISCO CUT","FT KEYS","")) genre=1;
+    else if(oja_is(name,"OUTRUN LD","SUNSET PAD","NEON BASS","TURBO LD")) genre=2;
+    else if(oja_is(name,"GHOST PAD","FG PLUCK","","")) genre=3;
+    else if(oja_is(name,"RAVE ACID","WAREHOUSE","CZ RAVE","")) genre=4;
+    else if(str_eq(name,"FM WOB")) genre=5;
+    else if(oja_is(name,"SLAP BASS","TRAP LEAD","CRATE KEYS","CZ BELL")) genre=6;
+    if(oja_is(name,"FT BASS","NEON BASS","SLAP BASS","FM WOB")) role=0;       /* bass: floor pulse */
+    else if(oja_is(name,"SUNSET PAD","GHOST PAD","","")) role=1;              /* pad: calm */
+    else if(oja_is(name,"OUTRUN LD","TURBO LD","TRAP LEAD","RAVE ACID")) role=3; /* lead: dance */
+    if(song.playing && role==3) sway=(beat&1u)?3:-3;
+    /* walls, window/neon and isometric tiled floor */
+    cv_rect(0,0,240,240,WALL[genre]);
+    oja_poly4(18,42,120,88,120,196,18,150,mix565(WALL[genre],0,70));
+    oja_poly4(120,88,222,42,222,150,120,196,mix565(WALL[genre],C_WHITE,28));
+    cv_rect(34,54,58,42,RGB(12,16,34)); cv_rect(38,58,50,34,genre==2?RGB(44,16,76):RGB(24,44,76));
+    for(i=0;i<7u;i++) cv_rect(42+(int32_t)((i*17u+beat*3u)%42u),62+(int32_t)((i*11u)%24u),2,2,ACC[genre]);
+    cv_text(132,86,&FONT_S,"FM-1 // OJA",ACC[genre]);
+    cv_rect(146,104,62,3,ACC[genre]); cv_rect(146,110,42,3,TE_COL[song.sel&3u]);
+    oja_poly4(120,104,224,156,120,224,16,156,FLOOR[genre]);
+    for(i=1;i<6u;i++){
+        cv_line(120-(int32_t)i*17,104+(int32_t)i*9,120+(104-(int32_t)i*17),156+(int32_t)i*9,mix565(FLOOR[genre],0,90));
+        cv_line(120+(int32_t)i*17,104+(int32_t)i*9,120-(104-(int32_t)i*17),156+(int32_t)i*9,mix565(FLOOR[genre],0,90));
+    }
+    if(role==0||kick>80) vis_ellipse(120,184,34+kick/8,10+kick/32,mix565(ACC[genre],0,205));
+    /* sofa, plant, side table / decks, rug */
+    oja_poly4(120,164,178,193,120,218,62,193,mix565(FLOOR[genre],ACC[genre],72));
+    oja_box(48,128,48,24,20,RGB(112,54,76),RGB(76,34,54),RGB(92,42,64));
+    oja_box(48,118,48,12,28,RGB(128,64,88),RGB(88,40,62),RGB(104,50,74));
+    cv_line(70,104,70,132,RGB(88,40,62)); cv_line(82,110,82,138,RGB(88,40,62)); cv_rect(196,112,5,34,RGB(64,42,28));
+    for(i=0;i<6u;i++) cv_line(198,114,182+(int32_t)i*7,92+(int32_t)(i%2u)*8,RGB(48,180,92));
+    oja_box(166,142,42,22,18,RGB(52,52,64),RGB(32,32,42),RGB(42,42,54));
+    vis_ellipse(181,137,11,5,C_WHITE); vis_ellipse(181,137,3,2,ACC[genre]);
+    vis_ellipse(198,146,9,4,C_WHITE); vis_ellipse(198,146,3,2,TE_COL[3]);
+    /* Original blocky avatar with a small life cycle, driven by the beat clock:
+     * walk to sofa -> sit/wave -> walk to decks -> dance -> plant -> centre.
+     * Playing + high energy favours dancing; pads sit longer; bass stomps. */
+    {
+        static const int8_t WP[6][2]={{-34,-8},{-38,-18},{38,-18},{42,-4},{58,-28},{0,0}};
+        uint32_t cycle=song.playing?((bq>>8)%32u):((fm1_ms/1000u)%32u);
+        uint32_t seg=cycle/6u; if(seg>5u)seg=5u;
+        uint32_t phase=cycle%6u, next=(seg+1u)%6u;
+        int32_t moving=(phase>=4u), sit=(seg==1u&&phase<4u), wave=(seg==1u&&phase>=2u&&phase<4u);
+        int32_t dance=song.playing&&(role==3||energy>520||seg==2u||seg==5u);
+        int32_t ax=WP[seg][0], ay=WP[seg][1];
+        if(moving){ int32_t k=(int32_t)(phase-3u)*85; ax+=(WP[next][0]-ax)*k/256; ay+=(WP[next][1]-ay)*k/256; }
+        if(role==1&&!song.playing){ ax=WP[1][0]; ay=WP[1][1]; sit=1; moving=0; }
+        int32_t step=moving?(((bq>>6)&1u)?3:-3):0;
+        int32_t x=116+ax+sway, y=176+ay+bounce-(dance&&energy>650?3:0)+(sit?8:0);
+        int32_t arm=wave?-24:(dance?((beat&1u)?-14:8):6);
+        vis_ellipse(x+4,y+25,20,5,RGB(20,16,24));
+        if(sit){
+            cv_rect(x-8,y+8,22,7,RGB(34,34,48)); cv_rect(x+10,y+12,6,13,RGB(26,26,40));
+            cv_rect(x+8,y+23,12,4,C_WHITE);
+        }else{
+            cv_rect(x-3+step,y+8,6,17,RGB(34,34,48)); cv_rect(x+7-step,y+8,6,17,RGB(26,26,40));
+            cv_rect(x-5+step,y+23,10,4,C_WHITE); cv_rect(x+6-step,y+23,10,4,C_WHITE);
+        }
+        cv_rect(x-5,y-16,20,26,RGB(24,24,34)); cv_rect(x-5,y-16,20,5,ACC[genre]);
+        cv_rect(x+2,y-11,6,16,C_WHITE);
+        cv_line(x-5,y-12,x-15,y+(moving?-step:arm),RGB(24,24,34));
+        cv_line(x+15,y-12,x+25,y-arm,RGB(24,24,34));
+        cv_rect(x-17,y+(moving?-step:arm)-2,5,5,RGB(232,176,128));
+        cv_rect(x+23,y-arm-2,5,5,RGB(232,176,128));
+        cv_rect(x-2,y-34,15,18,RGB(232,176,128));
+        cv_rect(x-3,y-38,17,8,RGB(28,20,18)); cv_rect(x-3,y-31,4,10,RGB(28,20,18));
+        cv_rect(x+2,y-27,3,3,RGB(20,20,24)); cv_rect(x+9,y-27,3,3,RGB(20,20,24));
+        cv_rect(x+5,y-20,5,2,RGB(150,72,72));
+        if(wave) cv_text(x+27,y-34,&FONT_S,"HI!",ACC[genre]);
+        if(vs.flash[song.sel&3u]){ cv_rect(x+18,y-48,18,12,ACC[genre]); cv_text(x+22,y-47,&FONT_S,"!",RGB(20,20,24)); }
+        if(role==0&&kick>100) cv_text(x-12,y+30,&FONT_S,"BOOM",ACC[genre]);
+    }
+    /* room life: a tiny original pet crosses the floor; lamp/disco events pulse */
+    {
+        int32_t px=28+(int32_t)((fm1_ms/90u)%170u), py=205+((px/18)&1);
+        cv_rect(px,py,13,7,RGB(92,76,104)); cv_rect(px+11,py-5,8,8,RGB(92,76,104));
+        cv_rect(px+12,py-8,3,4,RGB(92,76,104)); cv_rect(px+17,py-8,3,4,RGB(92,76,104));
+        cv_rect(px+16,py-3,2,2,ACC[genre]); cv_line(px,py+2,px-7,py-5+((fm1_ms/250u)&1u)*4,RGB(92,76,104));
+        if(genre==4||energy>700) for(i=0;i<5u;i++) vis_ellipse(42+(int32_t)i*39,48+((beat+i)&1u)*5,5,3,TE_COL[i&3u]);
+    }
+    /* speech bubble: preset + room; bottom VU/spectrum strip from track levels */
+    cv_rect(58,8,150,30,C_WHITE); cv_rect(62,12,142,22,RGB(244,244,248));
+    oja_poly4(104,38,118,38,108,50,104,38,C_WHITE);
+    cv_text(66,13,&FONT_S,name,RGB(24,24,34)); { static const char *const SAY[6]={"WELCOME!","NICE SOUND","DANCE!","CHILL...","TURN IT UP","OJA ROOM"};
+       cv_text(66,25,&FONT_S,song.playing?SAY[((bq>>10)%6u)]:ROOM[genre],RGB(92,92,108)); }
+    fmt_int(bpm,song.g[G_BPM]); cv_text(204-text_w(&FONT_S,bpm),25,&FONT_S,bpm,RGB(24,24,34));
+    for(i=0;i<4u;i++){
+        int32_t h=4+vs.lvl[i]*24/1000;
+        cv_rect(18+(int32_t)i*54,236-h,42,h,vs.flash[i]?C_WHITE:TE_COL[i]);
+    }
+    if(!song.playing) cv_text(92,222,&FONT_S,"PLAY",C_WHITE);
+}
+
 /* the visualiser, every other frame: the update, then both bands */
 static void vis_draw(void)
 {
@@ -625,7 +742,8 @@ static void vis_draw(void)
         case 8: vis_bounce(); break;
         case 9: vis_orbit(); break;
         case 10: vis_wires(); break;
-        default: vis_sloop(); break;
+        case 11: vis_sloop(); break;
+        default: vis_oja_room(); break;
         }
         if (!pass && (vis_name_t || ui.msg_t)) {    /* the style's name a second (or a message) */
             char n[8];
@@ -634,7 +752,7 @@ static void vis_draw(void)
             cv_text(120 - text_w(&FONT_S, s) / 2, 2, &FONT_S, s, C_WHITE);
             if (!ui.msg_t) {
                 fmt_int(n, (int32_t)(vis_style % VIS_N) + 1);
-                str_cpy(n + str_len(n), "/12", 4);
+                str_cpy(n + str_len(n), "/13", 4);
                 cv_text(4, 2, &FONT_S, n, C_DIM);
             }
         }
