@@ -180,6 +180,15 @@ static const preset_t PHASE_PRESETS[] = {
     {"CZ LEAD", {0, 0, 70, 60, 6, 0, 0, 0}, {2, 70, 110, 30}, 0, 1, FX(0, 10, 25, 25), XP(P_GLIDE + 1, 30)},
     {"CZ PAD", {1, 4, 45, 30, 14, 0, 0, 0}, {70, 90, 115, 85}, 0, 0, FX(0, 50, 20, 60)},
     {"CZ RESO", {6, 0, 80, 90, 0, 0, 0, 0}, {0, 70, 60, 40}, 0, 0, FX(0, 10, 25, 30)},
+    /* ORIZOJA genre packs: Synthwave, Future Garage, Techno, Hip-hop (the ORIZOJA-FM1 edition) */
+    /* Synthwave: the CZ lead with a wide delay, sliding */
+    {"TURBO LD", {0, 0, 75, 60, 8, 0, 0, 0}, {2, 70, 110, 35}, 0, 1, FX(0, 25, 35, 35), XP(P_GLIDE + 1, 25)},
+    /* Future Garage: the reso pluck that fades into the reverb */
+    {"FG PLUCK", {6, 0, 70, 80, 0, 0, 0, 0}, {0, 60, 20, 50}, 0, 0, FX(0, 20, 45, 55)},
+    /* Techno: the rave stab, hard DCW and a drive send */
+    {"CZ RAVE", {6, 0, 90, 70, 0, 0, 0, 0}, {0, 50, 40, 30}, 40, 0, FX(25, 10, 25, 25)},
+    /* Hip-hop: the bell over the beat */
+    {"CZ BELL", {4, 0, 55, 75, 0, 0, 0, 0}, {0, 85, 0, 70}, 0, 0, FX(0, 15, 30, 45)},
 };
 
 /* (after Clipper 1.2) UNISON (voice.c unison_spread): line 1, line 2 (DTN cents up) and the sub (an octave

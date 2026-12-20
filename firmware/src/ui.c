@@ -710,8 +710,8 @@ UI_SMALL static void select_engine(uint32_t e)
 /* the factory presets as one list by kind (basses, keys, organs, pads, leads, plucks and bells, stabs,
  * the rest), then the used user presets: the PRESETS knob and the PRESETS page browse it. By name: an
  * engine's preset table may change order; tests/ui_pages_test.c checks every preset is here once */
-enum { BK_BASS, BK_KEYS, BK_ORGAN, BK_PAD, BK_LEAD, BK_PLUCK, BK_STAB, BK_FX };
-static const char *const BANK_KIND[] = {"BASS", "KEYS", "ORGN", "PAD", "LEAD", "PLCK", "STAB", "FX"};
+enum { BK_BASS, BK_KEYS, BK_ORGAN, BK_PAD, BK_LEAD, BK_PLUCK, BK_STAB, BK_FX, BK_OJA };
+static const char *const BANK_KIND[] = {"BASS", "KEYS", "ORGN", "PAD", "LEAD", "PLCK", "STAB", "FX", "OJA"};
 static const struct { uint8_t kind, e; const char *name; } BANK[] = {
     {BK_BASS, 0, "808 BOOM"}, {BK_BASS, 0, "808 DIRTY"}, {BK_BASS, 0, "808 SLIDE"}, {BK_BASS, 0, "SUB BASS"},
     {BK_BASS, 0, "PLUGG BASS"}, {BK_BASS, 0, "REESE"}, {BK_BASS, 0, "WOBBLE"}, {BK_BASS, 0, "ACID 303"},
@@ -758,6 +758,13 @@ static const struct { uint8_t kind, e; const char *name; } BANK[] = {
     {BK_FX, ENGI_NOISE, "VINYL"}, {BK_FX, ENGI_NOISE, "HISS"}, {BK_FX, ENGI_NOISE, "RISER"},
     {BK_FX, ENGI_NOISE, "NZ SNARE"}, {BK_FX, ENGI_NOISE, "BITCRUSH"}, {BK_FX, ENGI_NOISE, "RADIO"},
     {BK_FX, 3, "CHIP NOISE"},
+    /* ORIZOJA: the genre packs of the ORIZOJA-FM1 edition (French Touch, Synthwave, Future Garage,
+     * Techno, Bass, Hip-hop), grouped at the end of the PRESETS list */
+    {BK_OJA, 0, "FT BASS"}, {BK_OJA, 0, "DISCO CUT"}, {BK_OJA, 0, "OUTRUN LD"}, {BK_OJA, 0, "SUNSET PAD"},
+    {BK_OJA, 0, "RAVE ACID"}, {BK_OJA, 0, "WAREHOUSE"}, {BK_OJA, 0, "SLAP BASS"}, {BK_OJA, 0, "TRAP LEAD"},
+    {BK_OJA, 1, "FT KEYS"}, {BK_OJA, 1, "NEON BASS"}, {BK_OJA, 1, "GHOST PAD"}, {BK_OJA, 1, "FM WOB"},
+    {BK_OJA, 1, "CRATE KEYS"},
+    {BK_OJA, 2, "TURBO LD"}, {BK_OJA, 2, "FG PLUCK"}, {BK_OJA, 2, "CZ RAVE"}, {BK_OJA, 2, "CZ BELL"},
 #if FELUCCA_SLICE
     {BK_FX, ENGI_SLICE, "BREAK 16"}, {BK_FX, ENGI_SLICE, "CHOP 8"}, {BK_FX, ENGI_SLICE, "REVERSE"},
     {BK_FX, ENGI_SLICE, "USR SLICE"},

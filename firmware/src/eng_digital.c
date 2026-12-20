@@ -140,6 +140,17 @@ static const preset_t DIGITAL_PRESETS[] = {
     {"TUBE BELL", {4, 6, 1, 13, 50, 90, 0, 0}, {0, 100, 0, 90}, 0, 0, FX(0, 10, 25, 50)},
     {"FM PLUCK", {4, 2, 1, 3, 70, 15, 0, 0}, {0, 78, 0, 54}, 0, 0, FX(0, 10, 28, 30)},
     {"FM GRAND", {4, 1, 2, 12, 60, 40, 10, 0}, {0, 90, 20, 60}, 0, 0, FX(0, 20, 14, 30)},
+    /* ORIZOJA genre packs: French Touch, Synthwave, Future Garage, Bass, Hip-hop (the ORIZOJA-FM1 edition) */
+    /* French Touch: bright house keys, wide chorus, the tine stack for the attack */
+    {"FT KEYS", {4, 1, 2, 10, 55, 30, 10, 0}, {0, 85, 35, 50}, 0, 0, FX(0, 50, 20, 30)},
+    /* Synthwave: an FM bass with chorus on it, sliding */
+    {"NEON BASS", {0, 1, 1, 2, 45, 50, 10, 0}, {0, 65, 80, 25}, 0, 1, FX(0, 35, 15, 15), XP(P_GLIDE + 1, 30, P_TRANS + 1, -12)},
+    /* Future Garage: the glassy pad that hangs in the reverb, a slow vibrato on it */
+    {"GHOST PAD", {4, 2, 1, 6, 40, 90, 0, 0}, {60, 90, 110, 90}, 0, 0, FX(0, 45, 35, 75), XP(P_LD_PIT + 1, 1, P_LRATE + 1, 35)},
+    /* Bass: the FM wobble, the LFO on the filter */
+    {"FM WOB", {0, 1, 1, 3, 55, 60, 15, 0}, {0, 70, 90, 25}, 0, 1, FX(10, 0, 10, 15), XP(P_LRATE + 1, 55, P_LD_FLT + 1, 45, P_TRANS + 1, -12)},
+    /* Hip-hop: the dusty crate keys, a tine hammer and a soft low-pass */
+    {"CRATE KEYS", {4, 1, 2, 9, 35, 45, 15, 0}, {0, 75, 35, 45}, 0, 0, FX(5, 15, 18, 40), XP(P_LD_AMP + 1, 20, P_LRATE + 1, 80)},
 };
 
 /* (after Clipper 1.2) UNISON (voice.c unison_spread): the four operators moved together by r (Q32) of a turn of

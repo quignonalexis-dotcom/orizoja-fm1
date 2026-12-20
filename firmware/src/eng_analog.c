@@ -156,6 +156,23 @@ static const preset_t ANALOG_PRESETS[] = {
      XP(P_LD_PIT + 1, 1, P_LRATE + 1, 80, P_LFADE + 1, 60, P_GLIDE + 1, 30)},
     {"SAW BASS", {0, 6, 64, 0, 52, 30, 40, 64}, {0, 60, 60, 20}, 30, 1, FX(8, 0, 0, 4), XP(P_TRANS + 1, -24)},
     {"SINE PAD", {3, 10, 64, 4, 90, 0, 0, 32}, {80, 90, 118, 90}, 0, 0, FX(0, 60, 20, 65)},
+    /* ORIZOJA genre packs: French Touch, Synthwave, Techno, Hip-hop (the ORIZOJA-FM1 edition) */
+    /* French Touch: a filtered square bass with a strong envelope on the filter, chorus and a little drive */
+    {"FT BASS", {1, 0, 64, 0, 58, 22, 35, 64}, {0, 70, 100, 30}, 38, 1, FX(12, 40, 18, 18), XP(P_GLIDE + 1, 30, P_TRANS + 1, -12)},
+    /* the filtered disco stab: a saw the filter sweeps hard, wide in stereo */
+    {"DISCO CUT", {0, 0, 64, 0, 42, 42, 22, 64}, {0, 42, 20, 20}, 55, 0, FX(0, 45, 26, 24)},
+    /* Synthwave: two detuned saws, a big dotted delay and hall */
+    {"OUTRUN LD", {0, 16, 64, 0, 82, 25, 22, 64}, {4, 70, 110, 40}, 25, 1, FX(0, 30, 42, 45), XP(P_GLIDE + 1, 20)},
+    /* the sunset pad: PWM, slow attack, wide chorus */
+    {"SUNSET PAD", {4, 12, 64, 8, 55, 10, 0, 32}, {70, 90, 115, 90}, 0, 0, FX(0, 55, 30, 62), XP(P_LRATE + 1, 25, P_LD_SHP + 1, 25)},
+    /* Techno: the 303 pushed harder, more drive, a shorter decay */
+    {"RAVE ACID", {0, 0, 0, 0, 30, 118, 60, 64}, {0, 60, 20, 20}, 58, 1, FX(35, 0, 25, 15), XP(P_GLIDE + 1, 30, P_GLMODE + 1, 1)},
+    /* the warehouse rumble: a dark saw with noise, drive and a low transpose */
+    {"WAREHOUSE", {0, 7, 64, 10, 35, 45, 55, 64}, {0, 80, 60, 30}, 30, 1, FX(20, 0, 20, 25), XP(P_TRANS + 1, -24)},
+    /* Hip-hop: a slap square bass that sits under the drums */
+    {"SLAP BASS", {1, 4, 50, 0, 60, 25, 35, 64}, {0, 55, 60, 20}, 35, 1, FX(8, 0, 6, 10), XP(P_TRANS + 1, -12)},
+    /* the dark trap lead: a round triangle, a little drive and delay */
+    {"TRAP LEAD", {2, 0, 0, 0, 75, 10, 15, 64}, {0, 80, 40, 40}, 0, 1, FX(0, 10, 28, 35)},
 };
 
 /* (after Clipper 1.2) UNISON (voice.c unison_spread): both oscillators moved by r (Q32) of a turn of the note,
