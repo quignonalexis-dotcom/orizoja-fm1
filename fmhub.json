@@ -1,8 +1,1 @@
-{
-  "name": "ORIZOJA-FM1",
-  "maker": "ORIZOJA",
-  "identity": "FM-1_900",
-  "description": "Edition of SLOOP 2.8.5 for the M-VAVE FM-1 with 17 ORIZOJA genre presets (French Touch, Synthwave, Future Garage, Techno/EDM, Bass, Hip-hop) in a new OJA family and an ORIZOJA boot splash. Everything else is stock SLOOP, itself based on Felucca.",
-  "license": "GPL-3.0-only",
-  "based_on": ["SLOOP 2.8.5 by isod89", "Felucca by Leo Kuroshita / Hügelton Instruments"]
-}
+{"author":"ORIZOJA","color":"#FFD400","displayname":"ORIZOJA-FM1","image":"docs/card.png","kinds":["groove"],"sounds":"licensed: CC0 VSCO-2, VCSL and Sonic Pi samples, plus Greg Sullivan E-Pianos, CC BY 3.0","what":"SLOOP edition for the FM-1 with 17 ORIZOJA genre presets and OJA ROOM, a living isometric pixel room that walks, sits, dances and reacts to your tracks, genre, tempo and energy."}
